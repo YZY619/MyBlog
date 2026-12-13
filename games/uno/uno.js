@@ -1,10 +1,14 @@
 import { uno } from "./components/uno.comp.js";
 
-const WS_BASE = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-    ? "ws://localhost:8787"
-    : "wss://myblog-server.jerryyuan19.workers.dev";
+const LOCAL = (location.hostname === "localhost" || location.hostname === "127.0.0.1");
 const ROOM_CODE_RE = /^[A-HJ-NP-Z2-9]{4}$/i;
 const NAME_RE      = /^[\p{L}\p{M}\p{N}\p{Extended_Pictographic}\p{Emoji_Component}_\- ]{1,20}$/u;
+
+function wsUrl(room){
+    return LOCAL
+        ? "ws://localhost:8787/room/" + room
+        : "wss://jerryyuan19.pages.dev/uno-ws?room=" + room;
+}
 
 window.chosen   = -1;
 window.lastTOId = -1;
@@ -43,7 +47,7 @@ function joinRoom(){
 /* ---------------- 连接 ---------------- */
 
 function connect(){
-    const ws = new WebSocket(WS_BASE + "/room/" + window.room);
+    const ws = new WebSocket(wsUrl(window.room));
     ws.onopen = ()=>{
         setStatus("Connected. Joining...");
         ws.send(JSON.stringify({
