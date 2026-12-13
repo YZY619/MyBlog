@@ -62,6 +62,8 @@ unocard.glow{
 .colors{
     border: none;
     margin-bottom: -25px;
+    margin-left: auto;
+    margin-right: auto;
     padding-top: 25px;
     backdrop-filter: blur(3px);
     background-color: #fff5;
@@ -193,4 +195,21 @@ unocard.glow{
     animation-duration: 0ms !important;
     animation-delay: 0ms !important;
     transition: 200ms !important;
+}
+
+/* 手机端：玩家列表移到牌局上方，不要挤在侧边 */
+@media screen and (max-width: 767px){
+    .board{
+        flex-direction: column !important;
+    }
+    .side{
+        width: 100%;
+    }
+    .main{
+        width: 100%;
+    }
+    .players{
+        max-height: 22dvh;
+        overflow-y: auto;
+    }
 }
