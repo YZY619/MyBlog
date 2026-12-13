@@ -32,16 +32,62 @@ function ol(){
     window.myName    = name;
     window.KEY_ID    = "uno.playerId." + room;
     window.KEY_TOKEN = "uno.token."    + room;
+    const box = document.querySelector(".roomcode");
+    if(box) box.textContent = room;
     renderEmpty();
     connect();
 }
 
+const ROOM_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // 去掉 I O 0 1
+
+function randomRoomCode(){
+    let code = "";
+    for(let i=0; i<4; i++){
+        code += ROOM_CHARS[Math.floor(Math.random() * ROOM_CHARS.length)];
+    }
+    return code;
+}
+
 function joinRoom(){
-    const room = (document.querySelector("#room").value || "").trim().toUpperCase();
+    let   room = (document.querySelector("#room").value || "").trim().toUpperCase();
     const name = (document.querySelector("#usn").value  || "").trim();
+    if(!room) room = randomRoomCode();
     if(!ROOM_CODE_RE.test(room)) return alert("Room code must be 4 chars (no I, O, 0, 1).");
     if(!NAME_RE.test(name)) return alert("Name must be 1-20 chars: letters, numbers, emoji, spaces, _ or -.");
     location.href = "/games/uno/play.html?room=" + room + "&name=" + encodeURIComponent(name);
+}
+
+/* ---------------- 房间号 ---------------- */
+
+function copyRoom(){
+    const code = window.room || "";
+    if(!code) return;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(flashCopied).catch(()=>fallbackCopy(code));
+    }else{
+        fallbackCopy(code);
+    }
+}
+
+function fallbackCopy(text){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style["position"] = "fixed";
+    ta.style["opacity"]  = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); }catch{}
+    document.body.removeChild(ta);
+    flashCopied();
+}
+
+let copyTO = -1;
+function flashCopied(){
+    const el = document.querySelector(".roomcode");
+    if(!el) return;
+    el.classList.add("copied");
+    if(copyTO !== -1) clearTimeout(copyTO);
+    copyTO = setTimeout(()=>{ el.classList.remove("copied"); }, 800);
 }
 
 /* ---------------- 连接 ---------------- */
@@ -386,6 +432,7 @@ window.restartGame  = restartGame;
 window.sortMyCards  = sortMyCards;
 window.setMyTurn    = setMyTurn;
 window.joinRoom     = joinRoom;
+window.copyRoom     = copyRoom;
 
 window.onload = ()=>{
     if(document.querySelector(".joinbtn")){
