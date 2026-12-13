@@ -31,8 +31,8 @@ nav{
     width:fit-content;
     display: inline-flex;
     opacity: 0;
-    animation: showNavItems 1s forwards;
-    animation-delay: 2s;
+    animation: showNavItems 0.5s forwards;
+    animation-delay: 1s;
     transition: 0.5s !important;
     transition-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1) !important;
 }
@@ -132,7 +132,7 @@ img{
     backdrop-filter: blur(24px);
     box-shadow: 20px 20px 8px #00000022;
     height: fit-content;
-    animation: showArticle 3s forwards;
+    animation: showArticle 2s forwards;
     overflow: hidden;
 }
 p{
@@ -141,7 +141,7 @@ p{
 }
 @keyframes showArticle {
     from{
-        top:-200dvh;
+        top: -200dvh;
         max-height: 2em;
     }
     60%{
@@ -229,7 +229,7 @@ card:hover{
         display: grid;
         top: calc(100dvh - 60px);
         height: 60px;
-        animation: showNavPhone 1.5s forwards;
+        animation: showNavPhone 0.5s forwards;
         grid-template-columns: repeat(5,20dvw);
     }
     .item{
@@ -237,8 +237,8 @@ card:hover{
         width: 100%;
         display: block;
         opacity: 0;
-        animation: showNavItems 1s forwards;
-        animation-delay: 2s;
+        animation: showNavItems 0.5s forwards;
+        animation-delay: 1s;
     }
     a.btn{
         height:100%;
@@ -268,13 +268,16 @@ card:hover{
         margin-top: 120px;
     }
 }
+strong{
+    font-size: large;
+}
 /* PC */
 @media screen and (min-width:768px) {
     nav{
         display: flex;
         top:0;
         height: 60px;
-        animation: showNavPC 1.5s forwards;
+        animation: showNavPC 0.5s forwards;
     }
     #innerTop{
         height:240px;

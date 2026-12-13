@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html style="display: none;" lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>JerryYuan19</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <script src="/lib/comp/comp.js" type="module"></script>
+        <script src="/games/uno/uno.js" type="module">ol();</script>
+        <link rel="stylesheet" href="/index.css">
+        <link rel="stylesheet" href="/games/uno/uno.css">
+        <script>window.lang = "zh-cn"</script>
+    </head>
+    <body>
+        <navbar noanim></navbar>
+        <div id="app">
+            <profile></profile>
+            <div class="article">
+                <strong>UNO</strong>
+                <small style="color: #999;">Personal project. Not affiliated with Mattel.</small><br>
+                <div style="display: flex;flex-direction: row; width: 100%;">
+                    <div style="flex-grow: 0;">
+                        <div class="area status"></div>
+                        <div class="area players"></div>
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <div class="playarea"></div>
+                        <div class="area colors" style="display: none;">
+                            <uno color="red"    onclick="chosenCol(`red`   );" nohash></uno>
+                            <uno color="green"  onclick="chosenCol(`green` );" nohash></uno>
+                            <uno color="blue"   onclick="chosenCol(`blue`  );" nohash></uno>
+                            <uno color="yellow" onclick="chosenCol(`yellow`);" nohash></uno>
+                        </div>
+                        <div class="area mycards"></div>
+                        <div style="display: flex; flex-direction: row;width: 100%;flex-wrap: wrap;justify-content: center;">
+                            <button class="funcbtn uno area" disabled onclick="sayUno();">!!UNO!!</button>
+                            <button class="funcbtn draw area" disabled onclick="drawCardUser();">Draw 1 card</button>
+                            <button class="funcbtn startbtn area" style="display: none;" onclick="startGame();">Start</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

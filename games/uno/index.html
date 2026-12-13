@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html style="display: none;" lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>JerryYuan19</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <script src="/lib/comp/comp.js" type="module"></script>
+        <script src="/games/uno/uno.js" type="module"></script>
+        <link rel="stylesheet" href="/index.css">
+        <link rel="stylesheet" href="/games/uno/uno.css">
+        <script>window.lang = "zh-cn"</script>
+    </head>
+    <body>
+        <navbar noanim></navbar>
+        <div id="app">
+            <profile></profile>
+            <div class="article">
+                <strong>UNO Room Selection</strong>
+                <small style="color: #999;">Personal project. Not affiliated with Mattel.</small><br>
+                <div style="text-align: end;">Room:<input id="room"><br><br>Your Name:<input id="usn"></div><br>
+                <button class="joinbtn" onclick="joinRoom();">Join</button>
+            </div>
+        </div>
+    </body>
+</html>

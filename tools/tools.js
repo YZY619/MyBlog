@@ -29,5 +29,7 @@ tools.forEach(element => {
     `;
 });
 document.querySelector(".toolsCont").innerHTML = inner;
-
-import('/lib/comp/comp.js');
+import('/lib/comp/comp.js').then(async ({ Components }) => {
+    const { card } = await import('/lib/comp/components/card.comp.js');
+    Components.register(card);
+});
